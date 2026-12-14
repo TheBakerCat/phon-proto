@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(phon-proto
-    VERSION 0.1.0
+    VERSION 0.1.1
     DESCRIPTION "Single source of truth for the Phon BLE GATT, Smart ANC, Dual-Bank OTA, Crash Dump, and BLE Beacon wire protocol"
     LANGUAGES C CXX
 )
