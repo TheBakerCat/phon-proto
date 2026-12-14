@@ -45,6 +45,8 @@ extern "C" {
     0x00U, 0x30U, 0x34U, 0x53U, 0x4EU, 0x4FU, 0x48U, 0x50U
 
 /* Standard BLE device names */
+#define PHON_BLE_NAME_DEFAULT               "Phon"
+#define PHON_BLE_NAME_LE_DEFAULT            "Phon LE"
 #define PHON_BLE_NAME_CLASSIC               "Phon-S40"
 #define PHON_BLE_NAME_LE                    "Phon-S40 LE"
 #define PHON_DEVICE_NAME_MAX_BYTES          28U /* Leaves room for " LE" (<= 31 B BLE ADV/GAP) */
@@ -441,6 +443,8 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
                    "phon_capabilities_wire_t must be 16 bytes");
 
 /* PHON_OP_GET_CAPABILITIES (0x05) constants */
+/* Generic / platform-neutral Phon board ID (avoids 0..25 / 100..110 Haylou ModelId values) */
+#define PHON_MODEL_ID_GENERIC               0x0100U
 #define PHON_MODEL_ID_S40                   18U
 #define PHON_HW_REV                         1U
 #define PHON_MAX_PEQ_BANDS                  64U
@@ -454,7 +458,8 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
 #define PHON_CODEC_MASK_LC3_BIS             (1U << 4)
 #define PHON_CODEC_MASK_HFP_MSBC            (1U << 5)
 #define PHON_CODEC_MASK_UAC_PCM             (1U << 6)
-#define PHON_S40_SUPPORTED_CODECS           0x7FU
+#define PHON_SUPPORTED_CODECS_STANDARD      0x7FU
+#define PHON_S40_SUPPORTED_CODECS           PHON_SUPPORTED_CODECS_STANDARD
 
 #define PHON_CAP_FEAT_SINGLE_BATTERY        (1ULL << 0)
 #define PHON_CAP_FEAT_TWS_BATTERY           (1ULL << 1)
@@ -504,7 +509,7 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
 #define PHON_BUILD_STR_MAX_BYTES            32U
 #define PHON_MODEL_NAME_MAX_BYTES           32U
 
-#define PHON_S40_FEATURE_FLAGS (                                                        \
+#define PHON_FEATURE_FLAGS_STANDARD (                                                   \
     PHON_CAP_FEAT_SINGLE_BATTERY | PHON_CAP_FEAT_ANC_FIXED |                            \
     PHON_CAP_FEAT_ANC_TRANSPARENCY | PHON_CAP_FEAT_ANC_ADAPTIVE |                       \
     PHON_CAP_FEAT_ANC_DEPTH | PHON_CAP_FEAT_ANC_WIND_CANCEL |                           \
@@ -523,6 +528,8 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
     PHON_CAP_FEAT_FAST_SWIFT_PAIR | PHON_CAP_FEAT_FIND_MY_BEACONS |                     \
     PHON_CAP_FEAT_DEVICE_RENAME | PHON_CAP_FEAT_BUILD_INFO |                            \
     PHON_CAP_FEAT_BANK_SWITCH | PHON_CAP_FEAT_DEVICE_LOGS)
+
+#define PHON_S40_FEATURE_FLAGS              PHON_FEATURE_FLAGS_STANDARD
 
 /* Alignment-safe little-endian wire codec helpers */
 static inline uint16_t phon_wire_rd_le16(const uint8_t *p)

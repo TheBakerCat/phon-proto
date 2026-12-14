@@ -21,6 +21,13 @@ extern "C" {
 #define PHON_BEACON_MFG_ID_LO           0x4FU
 #define PHON_BEACON_MFG_ID_HI           0x46U
 #define PHON_BEACON_VER                 1U
+/*
+ * Beacon product codes carried in the 13-byte 0x464F manufacturer advertisement.
+ * Note: PHON_BEACON_MODEL_S40 (0x0040) is the 16-bit Find-My / beacon product code
+ * advertised on the air in manufacturer AD frames, whereas PHON_MODEL_ID_S40 (18U)
+ * in gatt_wire.h is the GATT capabilities ModelId enum value. Both map to S40.
+ */
+#define PHON_BEACON_MODEL_GENERIC       0x0000U
 #define PHON_BEACON_MODEL_S40           0x0040U
 #define PHON_BEACON_BATTERY_UNKNOWN     0xFFU
 
@@ -36,7 +43,7 @@ extern "C" {
 /* 9-byte manufacturer payload following 2-byte little-endian Company ID (0x464F) */
 typedef struct PHON_PACKED {
     uint8_t  beacon_ver;        /* +0: PHON_BEACON_VER (1) */
-    uint16_t model_id;          /* +1..2: little-endian model ID (0x0040 = S40) */
+    uint16_t model_id;          /* +1..2: little-endian beacon product code (0x0000 = generic, 0x0040 = S40) */
     uint8_t  proto_ver;         /* +3: protocol version (1) */
     uint8_t  flags;             /* +4: PHON_BEACON_FLAG_* bits 0..3 */
     uint8_t  battery_pct;       /* +5: 0..100 or 0xFF = unknown */
