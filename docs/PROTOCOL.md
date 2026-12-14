@@ -42,7 +42,7 @@ Every framed command, response, and event fits in a single `<= 512 B` ATT operat
 
 ### Opcodes (`phon_gatt_opcode_t`)
 
-- **Core (`0x01..0x05`)**: `0x01` `GET_DEVICE_STATE` (`24 B` snapshot), `0x02` `SET_ANC_MODE`, `0x03` `SET_AUDIO_MODE`, `0x04` `AURACAST_CONTROL`, `0x05` `GET_CAPABILITIES` (`16 B`).
+- **Core (`0x01..0x06`)**: `0x01` `GET_DEVICE_STATE` (`24 B` snapshot), `0x02` `SET_ANC_MODE`, `0x03` `SET_AUDIO_MODE`, `0x04` `AURACAST_CONTROL`, `0x05` `GET_CAPABILITIES` (`16 B`), `0x06` `DEVICE_NAME` (`0 B` = GET, `1..28 B` UTF-8 = SET; returns active UTF-8 name).
 - **Audio DSP (`0x10..0x16`)**: `0x10` `PEQ_SET_PREAMP`, `0x11` `PEQ_SET_BANDS_BATCH` (`1..31` bands @ `16 B`), `0x12` `PEQ_COMMIT`, `0x13` `PEQ_DRIVER_COMP_TOGGLE`, `0x14` `PEQ_STUDIO_CMD`, `0x15` `PSYCHO_CFG` (`20 B`), `0x16` `CONVOLVER_CMD`.
 - **Peripherals, Smart ANC & Ecosystem (`0x20..0x27`)**: `0x20` `SLEEP_AND_GESTURE_CFG` (`6 B` legacy / `16 B` ext), `0x21` `SMART_ANC_SET_CFG` (`24 B`), `0x22` `SMART_ANC_GET_CFG` (`24 B`), `0x23` `SMART_ANC_GET_TELEM` (`24 B`), `0x24` `FIT_CALIB_CMD` (`4 B` cmd / `12 B` rsp), `0x25` `MULTIPOINT_CMD`, `0x26` `PAIRING_PROTO_CMD`, `0x27` `FIND_MY_CMD`.
 - **OTA & Diagnostics (`0x30..0x36`)**: `0x30` `OTA_BEGIN` (`39 B` unsigned / `103 B` signed; `{0xAB}` aborts), `0x31` `OTA_DATA` (framed fallback), `0x32` `OTA_FINALIZE`, `0x33` `OTA_ROLLBACK` (`"RBK!"`), `0x34` `REBOOT_MASKROM_DFU` (`"DFU!"`), `0x35` `READ_CRASH_DUMP`, `0x36` `HW1_DIAG_PROBE`.

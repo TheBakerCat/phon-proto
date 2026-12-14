@@ -47,6 +47,7 @@ extern "C" {
 /* Standard BLE device names */
 #define PHON_BLE_NAME_CLASSIC               "Phon-S40"
 #define PHON_BLE_NAME_LE                    "Phon-S40 LE"
+#define PHON_DEVICE_NAME_MAX_BYTES          28U /* Leaves room for " LE" (<= 31 B BLE ADV/GAP) */
 
 /* Negotiated High-Speed BLE Link Parameters */
 #define PHON_BLE_DEFAULT_ATT_MTU            517U
@@ -165,6 +166,7 @@ typedef enum {
     PHON_OP_SET_AUDIO_MODE         = 0x03,
     PHON_OP_AURACAST_CONTROL       = 0x04,
     PHON_OP_GET_CAPABILITIES       = 0x05,
+    PHON_OP_DEVICE_NAME            = 0x06, /* 0B=GET, 1..28B UTF-8=SET -> returns UTF-8 name */
 
     PHON_OP_PEQ_SET_PREAMP         = 0x10,
     PHON_OP_PEQ_SET_BANDS_BATCH    = 0x11,
@@ -485,6 +487,7 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
 #define PHON_CAP_FEAT_MULTIPOINT            (1ULL << 31)
 #define PHON_CAP_FEAT_FAST_SWIFT_PAIR       (1ULL << 32)
 #define PHON_CAP_FEAT_FIND_MY_BEACONS       (1ULL << 33)
+#define PHON_CAP_FEAT_DEVICE_RENAME         (1ULL << 34)
 
 #define PHON_S40_FEATURE_FLAGS (                                                        \
     PHON_CAP_FEAT_SINGLE_BATTERY | PHON_CAP_FEAT_ANC_FIXED |                            \
@@ -502,7 +505,8 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
     PHON_CAP_FEAT_TRANSPARENCY_PROFILES | PHON_CAP_FEAT_PEQ_STUDIO_FAST_DELTA |         \
     PHON_CAP_FEAT_PSYCHOACOUSTICS | PHON_CAP_FEAT_CONVOLVER_48K |                       \
     PHON_CAP_FEAT_TOUCH_PALM_DUAL_LED | PHON_CAP_FEAT_MULTIPOINT |                      \
-    PHON_CAP_FEAT_FAST_SWIFT_PAIR | PHON_CAP_FEAT_FIND_MY_BEACONS)
+    PHON_CAP_FEAT_FAST_SWIFT_PAIR | PHON_CAP_FEAT_FIND_MY_BEACONS |                     \
+    PHON_CAP_FEAT_DEVICE_RENAME)
 
 /* Alignment-safe little-endian wire codec helpers */
 static inline uint16_t phon_wire_rd_le16(const uint8_t *p)
