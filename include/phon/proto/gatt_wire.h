@@ -167,6 +167,7 @@ typedef enum {
     PHON_OP_AURACAST_CONTROL       = 0x04,
     PHON_OP_GET_CAPABILITIES       = 0x05,
     PHON_OP_DEVICE_NAME            = 0x06, /* 0B=GET, 1..28B UTF-8=SET -> returns UTF-8 name */
+    PHON_OP_GET_BUILD_INFO         = 0x07, /* 0B=GET -> build version/git hash, model name, bank status */
 
     PHON_OP_PEQ_SET_PREAMP         = 0x10,
     PHON_OP_PEQ_SET_BANDS_BATCH    = 0x11,
@@ -192,6 +193,8 @@ typedef enum {
     PHON_OP_REBOOT_MASKROM_DFU     = 0x34,
     PHON_OP_READ_CRASH_DUMP        = 0x35,
     PHON_OP_HW1_DIAG_PROBE         = 0x36,
+    PHON_OP_SWITCH_BANK            = 0x37, /* 5B: [target_bank(1|2), "BNK!"] non-destructive bank switch */
+    PHON_OP_READ_DEVICE_LOGS       = 0x38, /* 4B: [offset:u16_le, max_bytes:u16_le] runtime log ring */
 
     PHON_OP_SET_CUE_CONFIG         = 0x42,
     PHON_OP_GET_CUE_CONFIG         = 0x43
@@ -488,6 +491,18 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
 #define PHON_CAP_FEAT_FAST_SWIFT_PAIR       (1ULL << 32)
 #define PHON_CAP_FEAT_FIND_MY_BEACONS       (1ULL << 33)
 #define PHON_CAP_FEAT_DEVICE_RENAME         (1ULL << 34)
+#define PHON_CAP_FEAT_BUILD_INFO            (1ULL << 35)
+#define PHON_CAP_FEAT_BANK_SWITCH           (1ULL << 36)
+#define PHON_CAP_FEAT_DEVICE_LOGS           (1ULL << 37)
+
+/* PHON_OP_GET_BUILD_INFO (0x07) flags & string caps */
+#define PHON_BUILD_FLAG_RELEASE             (1U << 0)
+#define PHON_BUILD_FLAG_DIRTY               (1U << 1)
+#define PHON_BANK_FLAG_BANK1_VALID          (1U << 0)
+#define PHON_BANK_FLAG_BANK2_VALID          (1U << 1)
+#define PHON_BUILD_INFO_FIXED_BYTES         10U
+#define PHON_BUILD_STR_MAX_BYTES            32U
+#define PHON_MODEL_NAME_MAX_BYTES           32U
 
 #define PHON_S40_FEATURE_FLAGS (                                                        \
     PHON_CAP_FEAT_SINGLE_BATTERY | PHON_CAP_FEAT_ANC_FIXED |                            \
@@ -506,7 +521,8 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
     PHON_CAP_FEAT_PSYCHOACOUSTICS | PHON_CAP_FEAT_CONVOLVER_48K |                       \
     PHON_CAP_FEAT_TOUCH_PALM_DUAL_LED | PHON_CAP_FEAT_MULTIPOINT |                      \
     PHON_CAP_FEAT_FAST_SWIFT_PAIR | PHON_CAP_FEAT_FIND_MY_BEACONS |                     \
-    PHON_CAP_FEAT_DEVICE_RENAME)
+    PHON_CAP_FEAT_DEVICE_RENAME | PHON_CAP_FEAT_BUILD_INFO |                            \
+    PHON_CAP_FEAT_BANK_SWITCH | PHON_CAP_FEAT_DEVICE_LOGS)
 
 /* Alignment-safe little-endian wire codec helpers */
 static inline uint16_t phon_wire_rd_le16(const uint8_t *p)

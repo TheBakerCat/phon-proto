@@ -49,6 +49,7 @@ extern "C" {
 /* Confirmation tokens for state-altering flash/boot commands */
 #define PHON_OTA_ROLLBACK_MAGIC_LE      0x214B4252UL /* "RBK!" */
 #define PHON_MASKROM_DFU_MAGIC_LE       0x21554644UL /* "DFU!" */
+#define PHON_SWITCH_BANK_MAGIC_LE       0x214B4E42UL /* "BNK!" */
 
 /* h1000 jl_crypt(0xFFFF) & XIP-safe 0x00*32 rollback proof constants */
 #define PHON_H1000_HDR_BYTES            32U
