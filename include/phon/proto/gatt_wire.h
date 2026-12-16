@@ -170,6 +170,7 @@ typedef enum {
     PHON_OP_GET_CAPABILITIES       = 0x05,
     PHON_OP_DEVICE_NAME            = 0x06, /* 0B=GET, 1..28B UTF-8=SET -> returns UTF-8 name */
     PHON_OP_GET_BUILD_INFO         = 0x07, /* 0B=GET -> build version/git hash, model name, bank status */
+    PHON_OP_PNP_ID_CFG             = 0x08, /* 0B=GET, 8B=SET -> [en:1, src:1, vid:2LE, pid:2LE, ver:2LE] */
 
     PHON_OP_PEQ_SET_PREAMP         = 0x10,
     PHON_OP_PEQ_SET_BANDS_BATCH    = 0x11,
@@ -499,6 +500,12 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
 #define PHON_CAP_FEAT_BUILD_INFO            (1ULL << 35)
 #define PHON_CAP_FEAT_BANK_SWITCH           (1ULL << 36)
 #define PHON_CAP_FEAT_DEVICE_LOGS           (1ULL << 37)
+#define PHON_CAP_FEAT_PNP_SPOOF             (1ULL << 38)
+
+/* PHON_OP_PNP_ID_CFG (0x08) wire constants */
+#define PHON_PNP_CFG_WIRE_BYTES             8U
+#define PHON_PNP_SRC_BT_SIG                 0x01U
+#define PHON_PNP_SRC_USB_IF                 0x02U
 
 /* PHON_OP_GET_BUILD_INFO (0x07) flags & string caps */
 #define PHON_BUILD_FLAG_RELEASE             (1U << 0)
@@ -527,7 +534,8 @@ PHON_STATIC_ASSERT(sizeof(phon_capabilities_wire_t) == PHON_CAPABILITIES_WIRE_BY
     PHON_CAP_FEAT_TOUCH_PALM_DUAL_LED | PHON_CAP_FEAT_MULTIPOINT |                      \
     PHON_CAP_FEAT_FAST_SWIFT_PAIR | PHON_CAP_FEAT_FIND_MY_BEACONS |                     \
     PHON_CAP_FEAT_DEVICE_RENAME | PHON_CAP_FEAT_BUILD_INFO |                            \
-    PHON_CAP_FEAT_BANK_SWITCH | PHON_CAP_FEAT_DEVICE_LOGS)
+    PHON_CAP_FEAT_BANK_SWITCH | PHON_CAP_FEAT_DEVICE_LOGS |                             \
+    PHON_CAP_FEAT_PNP_SPOOF)
 
 #define PHON_S40_FEATURE_FLAGS              PHON_FEATURE_FLAGS_STANDARD
 
