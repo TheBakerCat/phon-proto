@@ -95,7 +95,9 @@ Payload layouts below describe the data *after* the `status` byte in responses.
 - **`0x06` `DEVICE_NAME`** (`0 B` GET or `1..28 B` UTF-8 SET -> active UTF-8 name):
   Leading/trailing ASCII whitespace is trimmed; control characters (`< 0x20` or `0x7F`) are rejected. Persists to flash and updates Classic, GAP, and LE Audio names.
 - **`0x07` `GET_BUILD_INFO`** (`0 B` -> `10 B` + 2 length-prefixed UTF-8 strings):
-  `[major:u8, minor:u8, patch:u8, build_flags:u8 (bit0=release, bit1=dirty), active_bank:u8, bank_flags:u8 (bit0=bank1_valid, bit1=bank2_valid), bank1_seq:u16, bank2_seq:u16, ver_len:u8, ver_str[ver_len], model_len:u8, model_str[model_len]]`. On release builds `ver_str` is the tag (`0.1.1`); on dev builds it is the short git hash.
+  `[major:u8, minor:u8, patch:u8, build_flags:u8 (bit0=release, bit1=dirty), active_bank:u8, bank_flags:u8 (bit0=bank1_valid, bit1=bank2_valid), bank1_seq:u16, bank2_seq:u16, ver_len:u8, ver_str[ver_len], model_len:u8, model_str[model_len]]`. On release builds `ver_str` is the tag (`0.1.3`); on dev builds it is the short git hash.
+- **`0x08` `PNP_ID_CFG`** (`0 B` GET or `8 B` SET -> `8 B` `PHON_PNP_CFG_WIRE_BYTES`, gated by `PHON_CAP_FEAT_PNP_SPOOF` bit 38):
+  `[enabled:u8 (0|1), vendor_id_source:u8 (1=BT SIG, 2=USB-IF), vendor_id:u16, product_id:u16, version:u16]`. Optional Bluetooth Device ID (`0x1200`) / LE Audio DIS (`0x2A50`) spoofing (OFF by default); persists to flash and requires host re-pair to flush cached SDP/DIS records.
 
 ### Audio DSP
 
